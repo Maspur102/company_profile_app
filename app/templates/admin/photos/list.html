@@ -1,0 +1,71 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block admin_content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-800">Manajemen Foto</h1>
+    <a href="{{ url_for('admin.photos_add') }}" class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors duration-300">
+        Tambah Foto Baru
+    </a>
+</div>
+
+<div class="bg-white shadow-md rounded-lg p-6">
+    <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Foto
+                    </th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Judul
+                    </th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Tanggal Unggah
+                    </th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Tipe
+                    </th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Aksi
+                    </th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+                {% for photo in photos %}
+                <tr>
+                    <td class="px-6 py-4">
+                        <img src="{{ url_for('static', filename='uploads/' + photo.filename) }}" alt="{{ photo.title }}" class="h-12 w-12 object-cover rounded">
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="text-sm font-medium text-gray-900">{{ photo.title }}</div>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-500">
+                        {{ photo.upload_date.strftime('%Y-%m-%d') }}
+                    </td>
+                    <td class="px-6 py-4">
+                        {% if photo.is_premium %}
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Premium</span>
+                        {% else %}
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Gratis</span>
+                        {% endif %}
+                    </td>
+                    <td class="px-6 py-4 text-right text-sm font-medium flex space-x-2 items-center">
+                        <a href="{{ url_for('admin.photos_edit', photo_id=photo.id) }}" class="text-indigo-600 hover:text-indigo-900">Edit</a>
+                        <span class="text-gray-400">|</span>
+                        <a href="{{ url_for('admin.photo_comments', photo_id=photo.id) }}" class="text-orange-600 hover:text-orange-800">Komentar</a>
+                        <span class="text-gray-400">|</span>
+                        <form action="{{ url_for('admin.photos_delete', photo_id=photo.id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus foto ini?');">
+                            <button type="submit" class="text-red-600 hover:text-red-900">Hapus</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="px-6 py-4 text-center text-gray-500">Belum ada foto yang diunggah.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

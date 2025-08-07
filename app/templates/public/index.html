@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Homepage - Photography Company{% endblock %}
+
+{% block content %}
+    <section class="text-center py-20 bg-white shadow-md rounded-lg">
+        <h1 class="text-5xl font-bold text-orange-500 mb-4">Selamat Datang di Galeri Kami</h1>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            Jelajahi koleksi foto menakjubkan kami. Anda bisa menyukai dan mengunduh foto favorit Anda.
+        </p>
+    </section>
+
+    <section class="mt-12 text-center">
+        <h2 class="text-3xl font-bold text-gray-800 mb-8">Layanan Unggulan Kami</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {% for service in services %}
+            <div class="bg-white shadow-lg rounded-lg p-6 flex flex-col items-center">
+                <h3 class="text-2xl font-semibold mb-2 text-gray-800">{{ service.title }}</h3>
+                <p class="text-gray-600 mb-4">{{ service.description }}</p>
+                <div class="w-full flex items-center justify-between md:flex-col md:items-center md:space-y-4">
+                    <span class="text-xl font-bold text-orange-500">{{ service.price }}</span>
+                    <a href="{{ url_for('public.contact') }}" class="bg-orange-500 text-white px-4 py-2 rounded-lg orange-hover">Hubungi Kami</a>
+                </div>
+            </div>
+            {% else %}
+            <p class="text-center text-gray-500 col-span-full">Belum ada layanan yang ditambahkan.</p>
+            {% endfor %}
+        </div>
+        <a href="{{ url_for('public.services') }}" class="mt-8 inline-block text-lg font-semibold text-orange-500 hover:underline">Lihat Semua Layanan &rarr;</a>
+    </section>
+
+    <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
+        {% for photo in photos %}
+        <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+            <div class="relative group">
+                <a href="{{ url_for('public.photo_detail', photo_id=photo.id) }}">
+                    <img src="{{ url_for('static', filename='uploads/' + photo.filename) }}" alt="{{ photo.title }}" class="w-full h-48 md:h-64 object-cover">
+                </a>
+                <div class="absolute inset-x-0 bottom-0 p-2 md:p-4 bg-gradient-to-t from-black/80 to-transparent flex justify-start space-x-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+                    {% set is_liked = photo.id in session.get('liked_photos', []) %}
+                    
+                    <button class="like-button text-white flex items-center space-x-1" data-photo-id="{{ photo.id }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 {% if is_liked %}text-red-500{% else %}text-white{% endif %}" fill="currentColor" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                        <span class="likes-count text-sm">{{ photo.likes }}</span>
+                    </button>
+                    
+                    <a href="{{ url_for('static', filename='uploads/' + photo.filename) }}" download class="text-white flex items-center space-x-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="p-2 md:p-4">
+                <h3 class="text-base md:text-lg font-semibold mb-1 md:mb-2">{{ photo.title }}</h3>
+                <p class="text-gray-600 text-xs md:text-sm">{{ photo.description }}</p>
+            </div>
+        </div>
+        {% else %}
+        <p class="text-center text-gray-500 col-span-full">Belum ada foto yang diunggah.</p>
+        {% endfor %}
+    </div>
+
+{% endblock %}

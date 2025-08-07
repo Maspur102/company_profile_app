@@ -1,0 +1,38 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block admin_content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-800">Edit Foto</h1>
+    <a href="{{ url_for('admin.photos_list') }}" class="text-orange-500 hover:text-orange-600 transition-colors duration-300">
+        &larr; Kembali ke Daftar Foto
+    </a>
+</div>
+
+<div class="bg-white shadow-md rounded-lg p-6">
+    <form action="{{ url_for('admin.photos_edit', photo_id=photo.id) }}" method="POST">
+        <div class="mb-4">
+            <label for="title" class="block text-gray-700 text-sm font-bold mb-2">Judul Foto</label>
+            <input type="text" id="title" name="title" value="{{ photo.title }}" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+        </div>
+        <div class="mb-4">
+            <label for="description" class="block text-gray-700 text-sm font-bold mb-2">Deskripsi</label>
+            <textarea id="description" name="description" rows="4" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-orange-500">{{ photo.description }}</textarea>
+        </div>
+        <div class="mb-4 flex items-center">
+            <input type="checkbox" id="is_premium" name="is_premium" {% if photo.is_premium %}checked{% endif %} class="h-4 w-4 text-orange-600 border-gray-300 rounded">
+            <label for="is_premium" class="ml-2 block text-sm text-gray-900">
+                Tandai sebagai Premium
+            </label>
+        </div>
+        <div class="mb-4">
+            <label class="block text-gray-700 text-sm font-bold mb-2">Foto Saat Ini</label>
+            <img src="{{ url_for('static', filename='uploads/' + photo.filename) }}" alt="{{ photo.title }}" class="h-32 w-32 object-cover rounded">
+        </div>
+        <div class="flex items-center justify-between">
+            <button type="submit" class="bg-orange-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-600 transition-colors duration-300">
+                Simpan Perubahan
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

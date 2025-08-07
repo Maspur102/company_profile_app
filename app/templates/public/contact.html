@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Hubungi Kami{% endblock %}
+
+{% block content %}
+<section class="text-center py-12 bg-white shadow-md rounded-lg">
+    <h1 class="text-4xl font-bold text-orange-500 mb-4">Hubungi Kami</h1>
+    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        Kami siap membantu Anda. Silakan hubungi kami melalui informasi di bawah ini.
+    </p>
+</section>
+
+<div class="mt-12 bg-white shadow-md rounded-lg p-8 max-w-2xl mx-auto">
+    {% if contact_info %}
+    <div class="space-y-6 text-lg text-gray-700">
+        <div>
+            <h3 class="font-bold text-gray-900">Alamat:</h3>
+            <p>{{ contact_info.address }}</p>
+        </div>
+        <div>
+            <h3 class="font-bold text-gray-900">Telepon:</h3>
+            <p>{{ contact_info.phone }}</p>
+        </div>
+        <div>
+            <h3 class="font-bold text-gray-900">Email:</h3>
+            <p>{{ contact_info.email }}</p>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-center text-gray-500">Informasi kontak belum diatur oleh admin.</p>
+    {% endif %}
+</div>
+{% endblock %}

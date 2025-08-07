@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Profil {{ user.username }}{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-md">
+    <h1 class="text-4xl font-bold text-orange-500 mb-6">Profil Pengguna</h1>
+    
+    <div class="space-y-4">
+        <p class="text-xl">
+            <span class="font-semibold text-gray-800">Username:</span> {{ user.username }}
+        </p>
+        <p class="text-xl">
+            <span class="font-semibold text-gray-800">Email:</span> {{ user.email }}
+        </p>
+        {% if user.is_admin %}
+        <p class="text-xl">
+            <span class="font-semibold text-gray-800">Status:</span> 
+            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-orange-100 text-orange-800">Admin</span>
+        </p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

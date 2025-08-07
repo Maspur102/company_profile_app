@@ -1,0 +1,37 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block admin_content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-800">Komentar pada Foto</h1>
+    <a href="{{ url_for('admin.photos_list') }}" class="text-orange-500 hover:text-orange-600 transition-colors duration-300">
+        &larr; Kembali ke Daftar Foto
+    </a>
+</div>
+
+<div class="bg-white shadow-md rounded-lg p-6 mb-6">
+    <img src="{{ url_for('static', filename='uploads/' + photo.filename) }}" alt="{{ photo.title }}" class="w-full h-auto object-cover rounded-lg mb-4">
+    <h2 class="text-xl font-bold">{{ photo.title }}</h2>
+    <p class="text-gray-600">{{ photo.description }}</p>
+</div>
+
+<div class="bg-white shadow-md rounded-lg p-6">
+    <h2 class="text-2xl font-bold text-gray-800 mb-4">Daftar Komentar</h2>
+    <div class="space-y-4">
+        {% for comment in comments %}
+        <div class="bg-gray-50 p-4 rounded-lg flex justify-between items-center">
+            <div>
+                <p class="text-sm text-gray-500">
+                    <strong class="text-gray-800">{{ comment.author.username }}</strong> pada {{ comment.timestamp.strftime('%Y-%m-%d %H:%M') }}
+                </p>
+                <p class="mt-1 text-gray-800">{{ comment.text }}</p>
+            </div>
+            <form action="{{ url_for('admin.comments_delete', comment_id=comment.id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus komentar ini?');">
+                <button type="submit" class="text-red-600 hover:text-red-900 font-medium">Hapus</button>
+            </form>
+        </div>
+        {% else %}
+        <p class="text-center text-gray-500">Belum ada komentar untuk foto ini.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
